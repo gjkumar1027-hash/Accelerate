@@ -1,0 +1,9 @@
+[
+  {
+    "description": "Ownership percentage should agree between the co-borrower record and the collateral owner record",
+    "tabA": "cobower",
+    "fieldA": "ownershipPercentage",
+    "tabB": "collateral-owner",
+    "fieldB": "ownershipPercentage"
+  }
+]

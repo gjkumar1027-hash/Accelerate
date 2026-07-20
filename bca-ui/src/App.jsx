@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import SummaryPanel from './SummaryPanel'
 import './App.css'
 
 const WRAPPER_BASE_URL = 'http://localhost:9090'
+const SUMMARY_TAB_ID = 'summary'
 
 function formatLabel(key) {
   return key
@@ -17,6 +19,9 @@ function App() {
   const [loadingTabs, setLoadingTabs] = useState(true)
   const [loadingFields, setLoadingFields] = useState(false)
   const [error, setError] = useState(null)
+  const [summary, setSummary] = useState(null)
+  const [loadingSummary, setLoadingSummary] = useState(false)
+  const [summaryError, setSummaryError] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -40,7 +45,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!activeTab) return
+    if (!activeTab || activeTab === SUMMARY_TAB_ID) return
     let cancelled = false
     setLoadingFields(true)
     fetch(`${WRAPPER_BASE_URL}/api/bca/${activeTab}?applicationId=${encodeURIComponent(applicationId)}`)
@@ -60,11 +65,34 @@ function App() {
     }
   }, [activeTab, applicationId])
 
+  useEffect(() => {
+    if (activeTab !== SUMMARY_TAB_ID) return
+    let cancelled = false
+    setLoadingSummary(true)
+    fetch(`${WRAPPER_BASE_URL}/api/bca/${encodeURIComponent(applicationId)}/summary`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load summary (${res.status})`)
+        return res.json()
+      })
+      .then((data) => {
+        if (cancelled) return
+        setSummary(data)
+        setSummaryError(null)
+      })
+      .catch((err) => !cancelled && setSummaryError(err.message))
+      .finally(() => !cancelled && setLoadingSummary(false))
+    return () => {
+      cancelled = true
+    }
+  }, [activeTab, applicationId])
+
   const handleFieldChange = (key, value) => {
     setFields((prev) => ({ ...prev, [key]: value }))
   }
 
-  const currentTab = tabs.find((tab) => tab.tabId === activeTab)
+  const allTabs = [...tabs, { tabId: SUMMARY_TAB_ID, label: 'Application Summary' }]
+  const currentTab = allTabs.find((tab) => tab.tabId === activeTab)
+  const isSummaryTab = activeTab === SUMMARY_TAB_ID
 
   return (
     <div className="bca-app">
@@ -80,11 +108,11 @@ function App() {
           />
         </div>
         <nav className="bca-tabs">
-          {tabs.map((tab) => (
+          {allTabs.map((tab) => (
             <button
               key={tab.tabId}
               type="button"
-              className={`bca-tab ${activeTab === tab.tabId ? 'active' : ''}`}
+              className={`bca-tab ${activeTab === tab.tabId ? 'active' : ''} ${tab.tabId === SUMMARY_TAB_ID ? 'bca-tab-summary' : ''}`}
               onClick={() => setActiveTab(tab.tabId)}
             >
               {tab.label}
@@ -100,7 +128,9 @@ function App() {
         {!loadingTabs && currentTab && (
           <>
             <h2>{currentTab.label}</h2>
-            {loadingFields ? (
+            {isSummaryTab ? (
+              <SummaryPanel summary={summary} loading={loadingSummary} error={summaryError} />
+            ) : loadingFields ? (
               <p className="bca-status">Fetching {currentTab.label} data...</p>
             ) : (
               <form className="bca-form">

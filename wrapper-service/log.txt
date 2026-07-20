@@ -8,15 +8,15 @@
 
  :: Spring Boot ::                (v3.3.4)
 
-2026-07-20T21:16:40.593+05:30  INFO 22388 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : Starting BcaWrapperApplication v1.0.0 using Java 21.0.10 with PID 22388 (C:\Users\ADMIN\OneDrive\Desktop\Accerelate\wrapper-service\target\bca-wrapper-service-1.0.0.jar started by ADMIN in C:\Users\ADMIN\OneDrive\Desktop\Accerelate\wrapper-service)
-2026-07-20T21:16:40.611+05:30  INFO 22388 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : No active profile set, falling back to 1 default profile: "default"
-2026-07-20T21:16:42.616+05:30  INFO 22388 --- [bca-wrapper-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
-2026-07-20T21:16:42.632+05:30  INFO 22388 --- [bca-wrapper-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-07-20T21:16:42.632+05:30  INFO 22388 --- [bca-wrapper-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
-2026-07-20T21:16:42.695+05:30  INFO 22388 --- [bca-wrapper-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-07-20T21:16:42.695+05:30  INFO 22388 --- [bca-wrapper-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1950 ms
-2026-07-20T21:16:43.529+05:30  INFO 22388 --- [bca-wrapper-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/'
-2026-07-20T21:16:43.565+05:30  INFO 22388 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : Started BcaWrapperApplication in 3.864 seconds (process running for 4.677)
-2026-07-20T21:16:47.063+05:30  INFO 22388 --- [bca-wrapper-service] [nio-9090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-07-20T21:16:47.063+05:30  INFO 22388 --- [bca-wrapper-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-07-20T21:16:47.063+05:30  INFO 22388 --- [bca-wrapper-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-07-20T21:59:02.589+05:30  INFO 24708 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : Starting BcaWrapperApplication v1.0.0 using Java 21.0.10 with PID 24708 (C:\Users\ADMIN\OneDrive\Desktop\Accerelate\wrapper-service\target\bca-wrapper-service-1.0.0.jar started by ADMIN in C:\Users\ADMIN\OneDrive\Desktop\Accerelate\wrapper-service)
+2026-07-20T21:59:02.603+05:30  INFO 24708 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T21:59:05.564+05:30  INFO 24708 --- [bca-wrapper-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-07-20T21:59:05.618+05:30  INFO 24708 --- [bca-wrapper-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T21:59:05.621+05:30  INFO 24708 --- [bca-wrapper-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-07-20T21:59:05.722+05:30  INFO 24708 --- [bca-wrapper-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-07-20T21:59:05.722+05:30  INFO 24708 --- [bca-wrapper-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2961 ms
+2026-07-20T21:59:06.890+05:30  INFO 24708 --- [bca-wrapper-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/'
+2026-07-20T21:59:06.921+05:30  INFO 24708 --- [bca-wrapper-service] [           main] c.a.bcawrapper.BcaWrapperApplication     : Started BcaWrapperApplication in 5.718 seconds (process running for 7.159)
+2026-07-20T21:59:07.658+05:30  INFO 24708 --- [bca-wrapper-service] [nio-9090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-20T21:59:07.658+05:30  INFO 24708 --- [bca-wrapper-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-07-20T21:59:07.658+05:30  INFO 24708 --- [bca-wrapper-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
