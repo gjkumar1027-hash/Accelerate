@@ -1,0 +1,98 @@
+[
+  {
+    "tabId": "scorecard",
+    "label": "Scorecard",
+    "serviceName": "Scorecard Service",
+    "baseUrl": "http://localhost:8001",
+    "pathTemplate": "/scorecard/{applicationId}",
+    "method": "GET",
+    "order": 1,
+    "responseMapping": {
+      "overallScore": "overallScore",
+      "riskGrade": "riskGrade",
+      "probabilityOfDefault": "probabilityOfDefault",
+      "scoreDate": "scoreDate",
+      "modelVersion": "modelVersion"
+    }
+  },
+  {
+    "tabId": "facility",
+    "label": "Facility",
+    "serviceName": "Facility Service",
+    "baseUrl": "http://localhost:8002",
+    "pathTemplate": "/facility/{applicationId}",
+    "method": "GET",
+    "order": 2,
+    "responseMapping": {
+      "facilityName": "facilityName",
+      "facilityAmount": "facilityAmount",
+      "facilityType": "facilityType",
+      "currency": "currency",
+      "expiryDate": "expiryDate"
+    }
+  },
+  {
+    "tabId": "cobower",
+    "label": "Cobower",
+    "serviceName": "Cobower Service",
+    "baseUrl": "http://localhost:8003",
+    "pathTemplate": "/cobower/{applicationId}",
+    "method": "GET",
+    "order": 3,
+    "responseMapping": {
+      "cobowerName": "cobowerName",
+      "cobowerId": "cobowerId",
+      "relationshipType": "relationshipType",
+      "ownershipPercentage": "ownershipPercentage",
+      "creditScore": "creditScore"
+    }
+  },
+  {
+    "tabId": "collateral",
+    "label": "Collateral",
+    "serviceName": "Collateral Service",
+    "baseUrl": "http://localhost:8004",
+    "pathTemplate": "/collateral/{applicationId}",
+    "method": "GET",
+    "order": 4,
+    "responseMapping": {
+      "collateralType": "collateralType",
+      "collateralValue": "collateralValue",
+      "collateralId": "collateralId",
+      "valuationDate": "valuationDate",
+      "lienPosition": "lienPosition"
+    }
+  },
+  {
+    "tabId": "collateral-owner",
+    "label": "Collateral Owner",
+    "serviceName": "Collateral Owner Service",
+    "baseUrl": "http://localhost:8005",
+    "pathTemplate": "/collateral-owner/{applicationId}",
+    "method": "GET",
+    "order": 5,
+    "responseMapping": {
+      "ownerName": "ownerName",
+      "ownerId": "ownerId",
+      "ownershipType": "ownershipType",
+      "ownershipPercentage": "ownershipPercentage",
+      "contactEmail": "contactEmail"
+    }
+  },
+  {
+    "tabId": "balance-sheet",
+    "label": "Financial Balance Sheet",
+    "serviceName": "Balance Sheet Service (Flask)",
+    "baseUrl": "http://localhost:8006",
+    "pathTemplate": "/balance-sheet/{applicationId}",
+    "method": "GET",
+    "order": 6,
+    "responseMapping": {
+      "totalAssets": "totalAssets",
+      "totalLiabilities": "totalLiabilities",
+      "netWorth": "netWorth",
+      "statementDate": "statementDate",
+      "auditStatus": "auditStatus"
+    }
+  }
+]

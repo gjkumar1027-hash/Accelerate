@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BCA Wrapper — Admin Console</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 1280px; height: 720px; overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #0f2547 0%, #16345f 100%);
+    color: #fff;
+  }
+  .wrap { padding: 40px 60px; }
+  h2 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: rgba(255,255,255,0.7); font-size: 15px; margin-bottom: 24px; }
+  .panel {
+    background: #0b1a30;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .panel-title { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #4fa3ff; margin-bottom: 10px; font-weight: 600; }
+  pre {
+    margin: 0;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d7e6ff;
+    white-space: pre-wrap;
+  }
+  .method-post { color: #7ee787; font-weight: 700; }
+  .key { color: #79c0ff; }
+  .str { color: #a5d6ff; }
+  button {
+    background: #4fa3ff;
+    color: #06122b;
+    border: none;
+    padding: 12px 26px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .status {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .status.ok { color: #7ee787; }
+  .status.pending { color: #9cc7ff; }
+  #responsePanel { display: none; }
+  #tabsPanel { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>BCA Wrapper &mdash; Admin Console</h2>
+    <div class="sub">Register a new downstream data source for the Business Credit Application UI</div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="method-post">POST</span> http://localhost:9090/api/admin/services</div>
+      <pre id="requestBody">{
+  <span class="key">"tabId"</span>: <span class="str">"balance-sheet"</span>,
+  <span class="key">"label"</span>: <span class="str">"Financial Balance Sheet"</span>,
+  <span class="key">"serviceName"</span>: <span class="str">"Balance Sheet Service (Flask)"</span>,
+  <span class="key">"baseUrl"</span>: <span class="str">"http://localhost:8006"</span>,
+  <span class="key">"pathTemplate"</span>: <span class="str">"/balance-sheet/{applicationId}"</span>,
+  <span class="key">"method"</span>: <span class="str">"GET"</span>,
+  <span class="key">"order"</span>: 6,
+  <span class="key">"responseMapping"</span>: {
+    <span class="key">"totalAssets"</span>: <span class="str">"totalAssets"</span>,
+    <span class="key">"totalLiabilities"</span>: <span class="str">"totalLiabilities"</span>,
+    <span class="key">"netWorth"</span>: <span class="str">"netWorth"</span>,
+    <span class="key">"statementDate"</span>: <span class="str">"statementDate"</span>,
+    <span class="key">"auditStatus"</span>: <span class="str">"auditStatus"</span>
+  }
+}</pre>
+    </div>
+
+    <button id="registerBtn" onclick="registerService()">Register Service</button>
+    <div id="statusLine" class="status pending" style="display:none;">Sending request&hellip;</div>
+
+    <div class="panel" id="responsePanel">
+      <div class="panel-title">Response · 201 Created</div>
+      <pre id="responseBody"></pre>
+    </div>
+
+    <div class="panel" id="tabsPanel">
+      <div class="panel-title"><span class="method-post" style="color:#79c0ff;">GET</span> http://localhost:9090/api/bca/tabs</div>
+      <pre id="tabsBody"></pre>
+    </div>
+  </div>
+
+<script>
+const payload = {
+  tabId: "balance-sheet",
+  label: "Financial Balance Sheet",
+  serviceName: "Balance Sheet Service (Flask)",
+  baseUrl: "http://localhost:8006",
+  pathTemplate: "/balance-sheet/{applicationId}",
+  method: "GET",
+  order: 6,
+  responseMapping: {
+    totalAssets: "totalAssets",
+    totalLiabilities: "totalLiabilities",
+    netWorth: "netWorth",
+    statementDate: "statementDate",
+    auditStatus: "auditStatus"
+  }
+};
+
+async function registerService() {
+  const btn = document.getElementById('registerBtn');
+  const statusLine = document.getElementById('statusLine');
+  btn.disabled = true;
+  statusLine.style.display = 'block';
+  statusLine.textContent = 'Sending request…';
+  statusLine.className = 'status pending';
+
+  const res = await fetch('http://localhost:9090/api/admin/services', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+
+  statusLine.textContent = res.status === 201 ? 'Registered successfully ✓' : 'Failed: ' + res.status;
+  statusLine.className = res.status === 201 ? 'status ok' : 'status pending';
+
+  document.getElementById('responseBody').textContent = JSON.stringify(data, null, 2);
+  document.getElementById('responsePanel').style.display = 'block';
+
+  const tabsRes = await fetch('http://localhost:9090/api/bca/tabs');
+  const tabs = await tabsRes.json();
+  document.getElementById('tabsBody').textContent = JSON.stringify(tabs, null, 2);
+  document.getElementById('tabsPanel').style.display = 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+::1 - - [20/Jul/2026 20:46:16] "GET /slide-title.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:46:16] "GET /slide-architecture.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:46:16] "GET /slide-newservice-intro.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:46:16] "GET /admin-console.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:46:16] "GET /slide-outro.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:46:24] "GET /slide-title.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:10] "GET /slide-title.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:10] "GET /common.css HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:13] "GET /slide-architecture.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:29] "GET /slide-newservice-intro.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:29] "GET /common.css HTTP/1.1" 304 -
+::1 - - [20/Jul/2026 20:47:34] "GET /admin-console.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:45] "GET /slide-outro.html HTTP/1.1" 200 -
+::1 - - [20/Jul/2026 20:47:45] "GET /common.css HTTP/1.1" 304 -
